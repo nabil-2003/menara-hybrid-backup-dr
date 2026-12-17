@@ -1,0 +1,4 @@
+# Documented service summary; requires the reviewed original script.
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/menara-backup-auto.sh

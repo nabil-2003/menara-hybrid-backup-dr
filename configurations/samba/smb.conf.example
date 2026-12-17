@@ -1,0 +1,10 @@
+# Selected lab configuration; not a complete smb.conf.
+# Check existing domain membership, idmap allocations and ACLs before changing.
+[global]
+    workgroup = MENARA
+    realm = MENARA.LOCAL
+    security = ADS
+    idmap config MENARA : backend = rid
+    idmap config MENARA : range = 501600000-502599999
+# Shared directory in the report: /srv/menara/shared
+# Full share permissions and default idmap configuration not bundled.

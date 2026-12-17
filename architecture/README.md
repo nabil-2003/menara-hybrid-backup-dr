@@ -1,0 +1,3 @@
+# Architecture illustrations
+
+The included JPEGs are selected generated illustrations from the illustrated report, not original tool screenshots. They explain design concepts; [architecture documentation](../docs/01-architecture.md) and the README Mermaid diagram describe the actual implemented topology more accurately. The illustrated cloud path is unvalidated end to end, only the selective database mode was tested, and device synchronization is not demonstrated. Deduplication examples are illustrative rather than measured. Illustrations with incorrect IP addresses, identifiers or claims of completed PKI/DHCP were not carried over.

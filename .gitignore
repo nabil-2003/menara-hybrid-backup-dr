@@ -1,0 +1,35 @@
+# Credentials, keys, real certificates and backup data
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.crt
+*.keytab
+*.secret
+credentials.json
+**/certs/
+*.dump
+*.sql.gz
+*.age
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.qcow2
+*.img
+*.log
+# Runtime/build files
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.DS_Store
+.vscode/
+.idea/
+# Private report and unreviewed evidence
+private/
+raw-evidence/
+*.pdf

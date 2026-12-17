@@ -1,0 +1,2 @@
+# Documented cron entry; activate only after complete script validation.
+0 23 * * * root /usr/local/sbin/menara-azure-backup.sh >> /var/log/menara-azure-backup.log 2>&1

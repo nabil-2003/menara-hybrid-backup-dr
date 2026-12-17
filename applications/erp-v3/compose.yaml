@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: erp
+      POSTGRES_USER: erp
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes:
+      - erp_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U erp -d erp']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://erp:${DB_PASSWORD}@db/erp
+      APP_ORIGIN: https://erp.menara.local:8443
+      SHOP_ORIGIN: https://shop.menara.local:8443
+    extra_hosts:
+      - dc-menara.menara.local:192.168.10.10
+    volumes:
+      - ./certs/dc-menara.crt:/certs/dc-menara.crt:ro
+    depends_on:
+      db:
+        condition: service_healthy
+  nginx:
+    image: nginx:stable-alpine
+    ports:
+      - '192.168.10.11:8443:443'
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certs/web.crt:/etc/nginx/tls/web.crt:ro
+      - ./certs/web.key:/etc/nginx/tls/web.key:ro
+      - ./certs/shop.crt:/etc/nginx/tls/shop.crt:ro
+      - ./certs/shop.key:/etc/nginx/tls/shop.key:ro
+      - ./frontend:/srv/frontend:ro
+    depends_on:
+      - api
+volumes:
+  erp_data:
